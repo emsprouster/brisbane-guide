@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The (Em)ridian guide to Brisbane</title>
+  <meta name="description" content="A guide to my favourite places in the river city, home of the best winter in Australia.">
+
+  <style>
+    /* ── FONTS (local copies) ── */
+    @font-face {
+      font-family: arcadia;
+      src: url(fonts/arcadia.woff2) format("woff2");
+      font-weight: 360 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: tiemposHeadline;
+      src: url(fonts/tiempos-400-normal.woff2) format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: tiemposHeadline;
+      src: url(fonts/tiempos-400-italic.woff2) format("woff2");
+      font-weight: 400;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: tiemposHeadline;
+      src: url(fonts/tiempos-300-italic.woff2) format("woff2");
+      font-weight: 300;
+      font-style: italic;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: tiemposHeadline;
+      src: url(fonts/tiempos-500-italic.woff2) format("woff2");
+      font-weight: 500;
+      font-style: italic;
+      font-display: swap;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    body { background: #fbfcfd; color: #272735; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: none; }
+
+    /* ─────────────────────────────────────────
+       HERO — desktop/tablet: side by side
+    ───────────────────────────────────────── */
+    .hero {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      width: 100%;
+      aspect-ratio: 1440 / 1024;
+      max-height: 100vh;
+    }
+
+    /* Left: text column */
+    .hero-text {
+      flex: 1 0 0;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+    }
+
+    .hero-ideas {
+      font-family: arcadia, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.25;
+      width: 100%;
+    }
+
+    .hero-title {
+      font-family: tiemposHeadline, Georgia, serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 48px;
+      line-height: 1.05;
+      width: 100%;
+    }
+
+    .hero-subtitle {
+      font-family: tiemposHeadline, Georgia, serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 20px;
+      line-height: 1.25;
+      width: 100%;
+    }
+
+    /* Right: photo */
+    .hero-photo {
+      flex: 1 0 0;
+      min-width: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* ─────────────────────────────────────────
+       RULE between hero and article
+    ───────────────────────────────────────── */
+    .hero-rule {
+      width: 100%;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-rule-line {
+      width: 100%;
+      height: 1px;
+      background: #c3c3cc;
+    }
+
+    /* ─────────────────────────────────────────
+       ARTICLE — desktop: 672px centred column
+    ───────────────────────────────────────── */
+    .article {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      align-items: center;
+      width: 672px;
+      margin: 0 auto;
+      padding-bottom: 72px;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .t-intro-italic {
+      font-family: tiemposHeadline, Georgia, serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.25;
+      width: 100%;
+    }
+
+    .t-body {
+      font-family: tiemposHeadline, Georgia, serif;
+      font-weight: 400;
+      font-style: normal;
+      font-size: 18px;
+      line-height: 1.25;
+      width: 100%;
+    }
+
+    /* two-paragraph body blocks */
+    .t-body p + p { margin-top: 20px; }
+
+    /* ── SQUARE BULLET ── */
+    .bullet {
+      width: 12px;
+      height: 12px;
+      background: #535461;
+      flex-shrink: 0;
+      align-self: center;
+    }
+
+    /* ── PHOTO + CAPTION BLOCKS ── */
+    .photo-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+    /* 3:2 landscape photo */
+    .photo-3-2 {
+      aspect-ratio: 30 / 20;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-3-2 img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Portrait photos: 672 × 840 */
+    .photo-portrait {
+      width: 100%;
+      aspect-ratio: 672 / 840;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-portrait img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .caption {
+      font-family: arcadia, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.25;
+      width: 100%;
+    }
+
+    .caption a {
+      text-decoration: underline;
+      text-underline-position: from-font;
+    }
+
+    /* ── VENUE HEADERS ── */
+    .venue-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+
+    /* All venue headers after the first get 40px extra top padding */
+    .venue-header--padded {
+      padding-top: 40px;
+    }
+
+    .venue-name {
+      font-family: arcadia, Arial, sans-serif;
+      font-size: 22px;
+      line-height: 1.25;
+      color: #272735;
+      text-decoration: underline;
+      text-decoration-color: #c3c3cc;
+      text-decoration-thickness: from-font;
+      width: 100%;
+      display: block;
+    }
+
+    .venue-address {
+      font-family: tiemposHeadline, Georgia, serif;
+      font-weight: 400;
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    /* ── ABOUT THE AUTHOR ── */
+    .about {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 18px;
+      width: 100%;
+    }
+
+    .about-rule {
+      width: 100%;
+      height: 1px;
+      background: #c3c3cc;
+    }
+
+    .about-heading {
+      font-family: arcadia, Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+
+    .about-name {
+      font-family: arcadia, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.25;
+      text-decoration: underline;
+      display: block;
+    }
+
+    .about-bio {
+      font-family: arcadia, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.25;
+      color: #535461;
+    }
+
+    .about-bio p + p { margin-top: 20px; }
+
+    .about-bio a {
+      text-decoration: underline;
+      text-decoration-skip-ink: none;
+    }
+
+    /* ─────────────────────────────────────────
+       TABLET  <= 1023px
+    ───────────────────────────────────────── */
+    @media (max-width: 1023px) {
+      .hero-title    { font-size: 38px; }
+      .hero-subtitle { font-size: 18px; }
+
+      .article {
+        width: 100%;
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+    }
+
+    /* ─────────────────────────────────────────
+       MOBILE  <= 639px
+    ───────────────────────────────────────── */
+    @media (max-width: 639px) {
+      .hero {
+        flex-direction: column;
+        aspect-ratio: auto;
+        max-height: none;
+      }
+
+      .hero-text {
+        padding: 56px 32px;
+      }
+
+      .hero-title    { font-size: 32px; }
+
+      .hero-photo {
+        flex: none;
+        width: 100%;
+        aspect-ratio: 400 / 300;
+      }
+
+      .t-intro-italic,
+      .t-body,
+      .venue-address { font-size: 14px; }
+
+      .venue-name { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════ HERO ═══════════════════ -->
+  <section class="hero">
+    <div class="hero-text">
+      <p class="hero-ideas">IDEAS</p>
+      <p class="hero-title">The (Em)ridian guide to Brisbane</p>
+      <p class="hero-subtitle">Here&rsquo;s a guide to my favourite places in the river city, home of the best winter in Australia.</p>
+    </div>
+    <div class="hero-photo">
+      <img
+        src="images/Header.png"
+        alt="Brisbane skyline at dusk"
+      >
+    </div>
+  </section>
+
+  <!-- ═══════════════ HERO → ARTICLE RULE ═══════════════ -->
+  <div class="hero-rule" aria-hidden="true">
+    <div class="hero-rule-line"></div>
+  </div>
+
+  <!-- ═══════════════════ ARTICLE ═══════════════════ -->
+  <div class="article">
+
+    <!-- Intro (italic) — para 1 -->
+    <p class="t-intro-italic">The state of Queensland is advertised with long beaches and the dazzling sparkles of the Gold Coast, and while it&rsquo;s true that the weather is always in favour of a beach day (even in middle winter) its capital, Brisbane, is a town built on a tidal estuary that often floods, and is colloquially known as &lsquo;The Brown Snake&rsquo;. That casual humour is a sign of strength and resilience in the face of devastation, something Queenslanders are known for. This city has helped shape who I am, and for this guide I show you the places that made me fall in love with being here.</p>
+
+    <!-- Intro (italic) — para 2 -->
+    <p class="t-intro-italic">This guide was inspired by you, photographed by collaborators, now friends, I&rsquo;ve had the pleasure of working with throughout my career, designed in Figma, built with Claude Code, but written by a human (me); showcasing my collaborative and progressive design practice.</p>
+
+    <!-- Square bullet -->
+    <div class="bullet" aria-hidden="true"></div>
+
+    <!-- Emma photo -->
+    <div class="photo-block">
+      <div class="photo-portrait">
+        <img
+          src="images/Em.png"
+          alt="Hi, I'm Em!"
+        >
+      </div>
+      <p class="caption">Hi, I&rsquo;m Em!</p>
+    </div>
+
+    <!-- Body — personal intro -->
+    <p class="t-body">I moved to Brisbane 5 years ago. I left Sydney, the city I grew up in, the one the world knows, for an unknown quantity. A town, that was slowly becoming a city, that felt like it was on the cusp of emergence. Now, she is no longer the neglected, ocher, younger sister of Sydney and Melbourne, and since we made it our home, I have become so proud of what she has grown into.</p>
+
+    <!-- ── VENUE: Bella and Tortie ── -->
+    <div class="venue-header">
+      <a href="https://www.bellatortie.com/" target="_blank" rel="noopener" class="venue-name">Bella and Tortie</a>
+      <p class="venue-address">240 Stafford Road, Stafford</p>
+    </div>
+    <p class="t-body">For the best pastries in all of Australia (I&rsquo;m not biased I have sampled my fair share), you have to go to a tiny hidden hole in the wall in the back of an industrial carpark, nearly 10km from the CBD. But behind this door, that only opens on a Friday, Saturday and Sunday, is a world where serious skill, care and devotion come together in the most delicious way. The menu rotates weekly, instagram is the only clue of what&rsquo;s to come, but if you find yourself in town the week the tiramisu karpatka is on the menu, you do anything you can to get there.</p>
+
+    <!-- Bella and Tortie photo -->
+    <div class="photo-block">
+      <div class="photo-3-2">
+        <img
+          src="images/Bellatortie.png"
+          alt="The Tiramisu Karpatka"
+        >
+      </div>
+      <p class="caption">The Tiramisu Karpatka in question. Image by @bellaandtortie</p>
+    </div>
+
+    <!-- ── VENUE: West End Markets ── -->
+    <div class="venue-header venue-header--padded">
+      <a href="https://daviesparkmarket.com.au/" target="_blank" rel="noopener" class="venue-name">West End Markets</a>
+      <p class="venue-address">Montague Road, West End</p>
+    </div>
+    <div class="t-body">
+      <p>One of the more quaint hangovers from its big country town energy is the fact that almost every neighbourhood has its markets every Sunday. Living in the inner city means I have my pick of the best, but my favourite is the West End Markets. Every bit bohemian and practical, it&rsquo;s a genuine alternative to supermarket shopping, as well as being a place to source the most uncommon bric-a-brac you&rsquo;ve ever seen.</p>
+      <p>There&rsquo;s a man who runs a stall here who sells ocean plastic market bags. I bought one in 2022 and I still use it to this day. The colour palettes are bright and eclectic, you&rsquo;d never even notice they&rsquo;re inspired by local footy teams.</p>
+    </div>
+
+    <!-- West End Markets photo -->
+    <div class="photo-block">
+      <div class="photo-portrait">
+        <img
+          src="images/westendmarkets.png"
+          alt="West End Markets"
+        >
+      </div>
+      <p class="caption">West End Markets, photographed by <a href="https://www.saskiawilson.com" target="_blank" rel="noopener">Saskia Wilson</a>, art directed by me.</p>
+    </div>
+
+    <!-- ── VENUE: The River Loop & Southbank Foreshore ── -->
+    <div class="venue-header venue-header--padded">
+      <a href="https://www.visitsouthbank.com.au/" target="_blank" rel="noopener" class="venue-name">The River Loop &amp; Southbank Foreshore</a>
+      <p class="venue-address">Riverside Drive, West End</p>
+    </div>
+    <p class="t-body">As an avid cyclist, the concept of a dedicated and separated looped cycleway brings me great joy, but when you factor in that the river loop provides the best views in all of Brisbane, at all times of day, you know this city is serious about their wellbeing. From sunrises over the city skyline, to the most gorgeous pink sunsets over Mt Coot-tha, I&rsquo;ve seen them all riding my bike, and walking my dog along this foreshore path.</p>
+
+    <!-- River Loop photo 1 — Southbank Foreshore -->
+    <div class="photo-block">
+      <div class="photo-portrait">
+        <img
+          src="images/southbank-1.png"
+          alt="Southbank Foreshore"
+        >
+      </div>
+      <p class="caption">Southbank Foreshore, photographed by <a href="https://www.saskiawilson.com" target="_blank" rel="noopener">Saskia Wilson</a>, art directed by me.</p>
+    </div>
+
+    <!-- River Loop photo 2 — Southbank -->
+    <div class="photo-block">
+      <div class="photo-portrait">
+        <img
+          src="images/southbank-2.png"
+          alt="Southbank"
+        >
+      </div>
+      <p class="caption">Southbank, photographed by <a href="https://cieranmurphy.com/" target="_blank" rel="noopener">Cieran Murphy</a>, art directed by me.</p>
+    </div>
+
+    <!-- ── VENUE: Fish Lane ── -->
+    <div class="venue-header venue-header--padded">
+      <a href="https://explorefishlane.com.au/" target="_blank" rel="noopener" class="venue-name">Fish Lane</a>
+      <p class="venue-address">Fish Lane, South Brisbane</p>
+    </div>
+    <p class="t-body">One of my favourite examples of adaptive reuse architecture, Fish Lane repurposes once wasted space under the raised rail corridor and has turned it into one of the best places to wind up on a Friday afternoon. Start with a drink in the afternoon sun at Bar Brutus, then put your name on the list at Julius for pizza. While you wait, get some snacks at Southside Garden Bar - yes you can mix and match! End the evening walking off dinner going the full length of the lane and find yourself at Messina for Australia&rsquo;s most popular gelato.</p>
+
+    <!-- Fish Lane photo 1 — Southside Garden Bar -->
+    <div class="photo-block">
+      <div class="photo-3-2">
+        <img
+          src="images/fishlane-1.png"
+          alt="Southside Garden Bar"
+        >
+      </div>
+      <p class="caption">Southside Garden Bar, photographed by <a href="https://davidchatfield.studio/" target="_blank" rel="noopener">David Chatfield</a>, art directed by me.</p>
+    </div>
+
+    <!-- Fish Lane photo 2 — Bar Brutus -->
+    <div class="photo-block">
+      <div class="photo-3-2">
+        <img
+          src="images/fishlane-2.png"
+          alt="Bar Brutus"
+        >
+      </div>
+      <p class="caption">Bar Brutus, photographed by <a href="https://www.saskiawilson.com" target="_blank" rel="noopener">Saskia Wilson</a>, art directed by me.</p>
+    </div>
+
+    <!-- ── VENUE: Winnifred's ── -->
+    <div class="venue-header venue-header--padded">
+      <a href="https://www.winnifreds.com.au" target="_blank" rel="noopener" class="venue-name">Winnifred&rsquo;s</a>
+      <p class="venue-address">34 Arthur Street, Fortitude Valley</p>
+    </div>
+    <p class="t-body">The infant on this list packs the biggest punch. I was honoured to work with Megan devising the brand for her magnum (pun intended) opus, Winnifred&rsquo;s. It is the most gorgeous piece of commercial architecture I&rsquo;ve ever had the pleasure of spending time in, and below it sits 14,000 bottles of Champagne, from independent growers that Megan knows personally. Her story is an incredible one, and her success in opening a venue like this showed me that Brisbane had truly come of age. Explore the whole venue, see the art, then wind up in the Champagne Garden and get the fries to go with.</p>
+
+    <!-- Winnifred's photo -->
+    <div class="photo-block">
+      <div class="photo-3-2">
+        <img
+          src="images/winnifreds.png"
+          alt="Winnifred's"
+        >
+      </div>
+      <p class="caption">Winnifred&rsquo;s, photographed by <a href="https://www.anthonygeernaert.com" target="_blank" rel="noopener">Anthony Geernaert</a>, art directed by me.</p>
+    </div>
+
+    <!-- ── VENUE: Lang Park Stadium ── -->
+    <div class="venue-header venue-header--padded">
+      <a href="https://suncorpstadium.com.au/" target="_blank" rel="noopener" class="venue-name">Lang Park Stadium</a>
+      <p class="venue-address">Caxton Street, Petrie Terrace</p>
+    </div>
+    <p class="t-body">It might not be the biggest in the country, but the stadium, lovingly known as the Cauldron, is in my opinion, the most incredible stadium for live sport in all of Australia. The MCG might be big, Stadium Australia has olympic pedigree, but the little town that could throws its own punches with Lang Park. There&rsquo;s not a bad seat here, trust me, I&rsquo;ve sat in damn near all of them. The parochial fanbases make this place come alive, Queenslanders are a passionate bunch. A &lsquo;State of Origin&rsquo; rugby league match here is to be compared with the Super Bowl, for real. I&rsquo;m not ashamed to admit, proximity to this stadium was very high on our requirements when house hunting.</p>
+
+    <!-- Lang Park video -->
+    <div class="photo-block">
+      <div class="photo-portrait">
+        <video autoplay loop muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;">
+          <source src="images/IMG_9925.MOV" type="video/quicktime">
+          <source src="images/IMG_9925.MOV" type="video/mp4">
+        </video>
+      </div>
+      <p class="caption">Suncorp Stadium, before a Broncos Rugby League game.</p>
+    </div>
+
+    <!-- ── ABOUT THE AUTHOR ── -->
+    <div class="about">
+      <div class="about-rule" aria-hidden="true"></div>
+      <p class="about-heading">About the author</p>
+      <a href="http://www.emmasprouster.com" target="_blank" rel="noopener" class="about-name">Emma Sprouster</a>
+      <div class="about-bio">
+        <p>Emma is an Australian Design Director specialising in brand identity, visual systems, typography, and art direction; with 11 years of experience working across corporate, property, hospitality, and arts and cultural sectors. Recognised as an AGDA Emerging Designer of the Year (2020, Distinction); she is currently based in Brisbane (Meanjin), Australia and working at <a href="https://studioodea.com.au/" target="_blank" rel="noopener">Studio ODEA</a>, delivering brands for some of Australia&rsquo;s largest institutional property and infrastructure clients.</p>
+        <p>She actively works at the intersection of traditional design craft and emerging technology, building sophisticated design systems with comprehensive and cohesive digital, print and environmental presences. Her practice is grounded in empathy, constantly working in service of humanity.</p>
+        <p>She is, as you can tell, easily inspired.</p>
+      </div>
+    </div>
+
+  </div><!-- /article -->
+
+</body>
+</html>
